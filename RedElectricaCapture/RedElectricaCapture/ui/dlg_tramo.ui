@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DlgTramo</class>
+ <widget class="QDialog" name="DlgTramo">
+  <property name="windowTitle"><string>Tramo de Red</string></property>
+  <property name="minimumSize"><size><width>600</width><height>700</height></size></property>
+  
+  <layout class="QVBoxLayout" name="verticalLayout">
+   
+   <widget class="QLabel" name="lbl_info_tramo">
+    <property name="text">
+     <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" color:#228b22;"&gt;✅ Los campos de cálculo se actualizan automáticamente al guardar.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+    </property>
+   </widget>
+
+   <!-- Conectividad -->
+   <widget class="QGroupBox" name="grp_conectividad">
+    <property name="title"><string>Conectividad (Nodos Origen → Destino) *</string></property>
+    <layout class="QFormLayout" name="form_conectividad">
+     
+     <item row="0" column="0"><widget class="QLabel" name="lbl_nodo_origen"><text>Nodo Origen</text></widget></item>
+     <item row="0" column="1">
+      <layout class="QHBoxLayout" name="hly_origen">
+       <item><widget class="QLineEdit" name="txt_nodo_origen_id">
+        <property name="readOnly"><bool>true</bool></property>
+        <property name="placeholderText"><string>Seleccione en el mapa...</string></property>
+       </widget></item>
+       <item><widget class="QPushButton" name="btn_sel_origen">
+        <property name="text"><string>🎯</string></property>
+       </widget></item>
+      </layout>
+     </item>
+     
+     <item row="1" column="0"><widget class="QLabel" name="lbl_nodo_destino"><text>Nodo Destino</text></widget></item>
+     <item row="1" column="1">
+      <layout class="QHBoxLayout" name="hly_destino">
+       <item><widget class="QLineEdit" name="txt_nodo_destino_id">
+        <property name="readOnly"><bool>true</bool></property>
+        <property name="placeholderText"><string>Seleccione en el mapa...</string></property>
+       </widget></item>
+       <item><widget class="QPushButton" name="btn_sel_destino">
+        <property name="text"><string>🎯</string></property>
+       </widget></item>
+      </layout>
+     </item>
+     
+     <item row="2" column="0"><widget class="QLabel" name="lbl_direccion"><text>Dirección Flujo</text></widget></item>
+     <item row="2" column="1"><widget class="QLabel" name="lbl_direccion_valor">
+      <property name="text"><string>➡️ Origen → Destino</string></property>
+     </widget></item>
+    </layout>
+   </widget>
+
+   <!-- Clasificación Eléctrica -->
+   <widget class="QGroupBox" name="grp_electrico">
+    <property name="title"><string>Clasificación Eléctrica *</string></property>
+    <layout class="QFormLayout" name="form_electrico">
+     
+     <item row="0" column="0"><widget class="QLabel" name="lbl_circuito"><text>Circuito</text></widget></item>
+     <item row="0" column="1"><widget class="QComboBox" name="cmb_circuito">
+      <property name="editable"><bool>true</bool></property>
+      <property name="placeholderText"><string>Seleccione o escriba circuito...</string></property>
+     </widget></item>
+     
+     <item row="1" column="0"><widget class="QLabel" name="lbl_fase"><text>Fase(s) *</text></widget></item>
+     <item row="1" column="1"><widget class="QComboBox" name="cmb_fase_codigo">
+      <property name="toolTip"><string>Relación de valor con tabla 'fases'</string></property>
+      <item><property name="text"><string>A</string></property></item>
+      <item><property name="text"><string>B</string></property></item>
+      <item><property name="text"><string>C</string></property></item>
+      <item><property name="text"><string>AB</string></property></item>
+      <item><property name="text"><string>BC</string></property></item>
+      <item><property name="text"><string>CA</string></property></item>
+      <item><property name="text"><string>ABC</string></property></item>
+      <item><property name="text"><string>N</string></property></item>
+      <item><property name="text"><string>AN</string></property></item>
+      <item><property name="text"><string>BN</string></property></item>
+      <item><property name="text"><string>CN</string></property></item>
+      <item><property name="text"><string>ABN</string></property></item>
+      <item><property name="text"><string>BCN</string></property></item>
+      <item><property name="text"><string>CAN</string></property></item>
+      <item><property name="text"><string>ABCN</string></property></item>
+     </widget></item>
+     
+     <item row="2" column="0"><widget class="QLabel" name="lbl_tension"><text>Nivel Tensión</text></widget></item>
+     <item row="2" column="1"><widget class="QComboBox" name="cmb_tension">
+      <item><property name="text"><string>120/208 V</string></property></item>
+      <item><property name="text"><string>240/416 V</string></property></item>
+      <item><property name="text"><string>7.6/13.2 kV</string></property></item>
+      <item><property name="text"><string>13.8/23.9 kV</string></property></item>
+      <item><property name="text"><string>34.5 kV</string></property></item>
+     </widget></item>
+     
+     <item row="3" column="0"><widget class="QLabel" name="lbl_tipo_conductor"><text>Tipo Conductor</text></widget></item>
+     <item row="3" column="1"><widget class="QComboBox" name="cmb_tipo_conductor">
+      <item><property name="text"><string>CU ACSR</string></property></item>
+      <item><property name="text"><string>AL ACSR</string></property></item>
+      <item><property name="text"><string>CU DESNUDO</string></property></item>
+      <item><property name="text"><string>AL DESNUDO</string></property></item>
+      <item><property name="text"><string>CABLE TRIPLEX</string></property></item>
+      <item><property name="text"><string>CABLE CUADRUPLEX</string></property></item>
+      <item><property name="text"><string>CABLE SUBTERRÁNEO</string></property></item>
+     </widget></item>
+     
+     <item row="4" column="0"><widget class="QLabel" name="lbl_calibre"><text>Calibre AWG/MCM</text></widget></item>
+     <item row="4" column="1"><widget class="QComboBox" name="cmb_calibre">
+      <item><property name="text"><string>6 AWG</string></property></item>
+      <item><property name="text"><string>4 AWG</string></property></item>
+      <item><property name="text"><string>2 AWG</string></property></item>
+      <item><property name="text"><string>1/0 AWG</string></property></item>
+      <item><property name="text"><string>2/0 AWG</string></property></item>
+      <item><property name="text"><string>3/0 AWG</string></property></item>
+      <item><property name="text"><string>4/0 AWG</string></property></item>
+      <item><property name="text"><string>266 MCM</string></property></item>
+      <item><property name="text"><string>336 MCM</string></property></item>
+      <item><property name="text"><string>397 MCM</string></property></item>
+      <item><property name="text"><string>477 MCM</string></property></item>
+      <item><property name="text"><string>556 MCM</string></property></item>
+     </widget></item>
+    </layout>
+   </widget>
+
+   <!-- Cálculos Automáticos (NO EDITABLES - Trigger) -->
+   <widget class="QGroupBox" name="grp_calculos">
+    <property name="title"><string>📊 Cálculos Automáticos (Trigger)</string></property>
+    <property name="styleSheet"><string>QGroupBox { color: #666; }</string></property>
+    <layout class="QFormLayout" name="form_calculos">
+     
+     <item row="0" column="0"><widget class="QLabel" name="lbl_long_geo"><text>Long. Geométrica (m)</text></widget></item>
+     <item row="0" column="1"><widget class="QLineEdit" name="txt_longitud_geometria_m">
+      <property name="readOnly"><bool>true</bool></property>
+      <property name="styleSheet"><string>background-color: #e8f4e8; color: #2e7d32;</string></property>
+      <property name="placeholderText"><string>Auto: ST_Length(geom)</string></property>
+     </widget></item>
+     
+     <item row="1" column="0"><widget class="QLabel" name="lbl_long_ajust"><text>Long. Ajustada +3% (m)</text></widget></item>
+     <item row="1" column="1"><widget class="QLineEdit" name="txt_longitud_ajustada_m">
+      <property name="readOnly"><bool>true</bool></property>
+      <property name="styleSheet"><string>background-color: #e8f4e8; color: #2e7d32;</string></property>
+      <property name="placeholderText"><string>Auto: long_geo * 1.03</string></property>
+     </widget></item>
+     
+     <item row="2" column="0"><widget class="QLabel" name="lbl_res_total"><text>Resistencia Total (Ω)</text></widget></item>
+     <item row="2" column="1"><widget class="QLineEdit" name="txt_resistencia_total_ohm">
+      <property name="readOnly"><bool>true</bool></property>
+      <property name="styleSheet"><string>background-color: #fff3e0; color: #e65100;</string></property>
+      <property name="placeholderText"><string>Auto: R × long_ajustada</string></property>
+     </widget></item>
+     
+     <item row="3" column="0"><widget class="QLabel" name="lbl_reac_total"><text>Reactancia Total (Ω)</text></widget></item>
+     <item row="3" column="1"><widget class="QLineEdit" name="txt_reactancia_total_ohm">
+      <property name="readOnly"><bool>true</bool></property>
+      <property name="styleSheet"><string>background-color: #fff3e0; color: #e65100;</string></property>
+      <property name="placeholderText"><string>Auto: X × long_ajustada</string></property>
+     </widget></item>
+     
+     <item row="4" column="0"><widget class="QLabel" name="lbl_impedancia"><text>Impedancia Total (Ω)</text></widget></item>
+     <item row="4" column="1"><widget class="QLineEdit" name="txt_impedancia_total">
+      <property name="readOnly"><bool>true</bool></property>
+      <property name="styleSheet"><string>background-color: #e3f2fd; color: #1565c0; font-weight: bold;</string></property>
+      <property name="placeholderText"><string>Auto: √(R² + X²)</string></property>
+     </widget></item>
+    </layout>
+   </widget>
+
+   <!-- Indicador de Progreso -->
+   <widget class="QProgressBar" name="progress_calculo">
+    <property name="visible"><bool>false</bool></property>
+    <property name="maximum"><number>100</number></property>
+    <property name="value"><number>0</number></property>
+   </widget>
+
+   <widget class="QDialogButtonBox" name="buttonBox">
+    <property name="standardButtons">
+     <set>QDialogButtonBox::Save|QDialogButtonBox::Cancel</set>
+    </property>
+   </widget>
+   
+  </layout>
+ </widget>
+</ui>

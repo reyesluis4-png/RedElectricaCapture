@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DlgConfiguracion</class>
+ <widget class="QDialog" name="DlgConfiguracion">
+  <property name="windowTitle"><string>Configuración del Sistema de Captura</string></property>
+  <property name="minimumSize"><size><width>600</width><height>500</height></size></property>
+  
+  <widget class="QTabWidget" name="tab_config">
+   
+   <!-- Tab: Conexión BD -->
+   <widget class="QWidget" name="tab_bd">
+    <attribute name="title"><string>Base de Datos</string></attribute>
+    <layout class="QFormLayout" name="form_bd">
+     <item row="0" column="0"><widget class="QLabel" name="lbl_host"><text>Host</text></widget></item>
+     <item row="0" column="1"><widget class="QLineEdit" name="txt_host">
+      <property name="text"><string>localhost</string></property>
+     </widget></item>
+     
+     <item row="1" column="0"><widget class="QLabel" name="lbl_puerto"><text>Puerto</text></widget></item>
+     <item row="1" column="1"><widget class="QSpinBox" name="spn_puerto">
+      <property name="value"><number>5432</number></property>
+     </widget></item>
+     
+     <item row="2" column="0"><widget class="QLabel" name="lbl_bd"><text>Base de Datos</text></widget></item>
+     <item row="2" column="1"><widget class="QLineEdit" name="txt_bd">
+      <property name="text"><string>red_electrica</string></property>
+     </widget></item>
+     
+     <item row="3" column="0"><widget class="QLabel" name="lbl_usuario"><text>Usuario</text></widget></item>
+     <item row="3" column="1"><widget class="QLineEdit" name="txt_usuario"/></item>
+     
+     <item row="4" column="0"><widget class="QLabel" name="lbl_password"><text>Contraseña</text></widget></item>
+     <item row="4" column="1"><widget class="QLineEdit" name="txt_password">
+      <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+     </widget></item>
+     
+     <item row="5" column="0" colspan="2">
+      <widget class="QPushButton" name="btn_test_conexion">
+       <property name="text"><string>🔄 Probar Conexión</string></property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   
+   <!-- Tab: Parámetros Eléctricos -->
+   <widget class="QWidget" name="tab_electricos">
+    <attribute name="title"><string>Parámetros Eléctricos</string></attribute>
+    <layout class="QFormLayout" name="form_electricos">
+     <item row="0" column="0"><widget class="QLabel" name="lbl_factor_ajuste"><text>Factor Ajuste Longitud</text></widget></item>
+     <item row="0" column="1"><widget class="QDoubleSpinBox" name="spn_factor_ajuste">
+      <property name="value"><double>1.03</double></property>
+      <property name="singleStep"><double>0.01</double></property>
+      <property name="suffix"><string> (3%)</string></property>
+     </widget></item>
+     
+     <item row="1" column="0"><widget class="QLabel" name="lbl_temp_conductor"><text>Temperatura Conductor (°C)</text></widget></item>
+     <item row="1" column="1"><widget class="QSpinBox" name="spn_temp_conductor">
+      <property name="value"><number>75</number></property>
+     </widget></item>
+     
+     <item row="2" column="0"><widget class="QLabel" name="lbl_limite_caida"><text>Límite Caída Tensión (%)</text></widget></item>
+     <item row="2" column="1"><widget class="QDoubleSpinBox" name="spn_limite_caida">
+      <property name="value"><double>5.0</double></property>
+      <property name="suffix"><string> %</string></property>
+     </widget></item>
+     
+     <item row="3" column="0"><widget class="QLabel" name="lbl_limite_desbalance"><text>Límite Desbalance Fases (%)</text></widget></item>
+     <item row="3" column="1"><widget class="QDoubleSpinBox" name="spn_limite_desbalance">
+      <property name="value"><double>15.0</double></property>
+      <property name="suffix"><string> %</string></property>
+     </widget></item>
+    </layout>
+   </widget>
+   
+   <!-- Tab: Catálogos -->
+   <widget class="QWidget" name="tab_catalogos">
+    <attribute name="title"><string>Catálogos</string></attribute>
+    <layout class="QVBoxLayout" name="vly_catalogos">
+     <widget class="QLabel" name="lbl_catalogos_info">
+      <property name="text"><string>Gestione los catálogos de referencia (fases, conductores, equipos):</string></property>
+     </widget>
+     <widget class="QPushButton" name="btn_editar_fases">
+      <property name="text"><string>⚡ Editar Tabla de Fases</string></property>
+     </widget>
+     <widget class="QPushButton" name="btn_editar_conductores">
+      <property name="text"><string>🔌 Editar Tabla de Conductores</string></property>
+     </widget>
+     <widget class="QPushButton" name="btn_editar_equipos">
+      <property name="text"><string>⚙️ Editar Tabla de Equipos</string></property>
+     </widget>
+     <item><spacer name="spacer_catalogos">
+      <property name="orientation"><enum>Qt::Vertical</enum></property>
+     </spacer></item>
+    </layout>
+   </widget>
+   
+  </widget>
+  
+  <widget class="QDialogButtonBox" name="buttonBox">
+   <property name="standardButtons">
+    <set>QDialogButtonBox::Save|QDialogButtonBox::Cancel</set>
+   </property>
+  </widget>
+  
+ </widget>
+</ui>

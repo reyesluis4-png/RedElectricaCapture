@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DlgCliente</class>
+ <widget class="QDialog" name="DlgCliente">
+  <property name="windowTitle"><string>Cliente / Usuario</string></property>
+  <property name="minimumSize"><size><width>550</width><height>600</height></size></property>
+  
+  <layout class="QVBoxLayout" name="verticalLayout">
+   
+   <!-- Identificación del Cliente -->
+   <widget class="QGroupBox" name="grp_identificacion">
+    <property name="title"><string>Identificación del Cliente *</string></property>
+    <layout class="QFormLayout" name="form_identificacion">
+     <item row="0" column="0"><widget class="QLabel" name="lbl_nic"><text>NIC / Número Servicio *</text></widget></item>
+     <item row="0" column="1"><widget class="QLineEdit" name="txt_nic">
+      <property name="placeholderText"><string>Número de Identificación del Cliente</string></property>
+      <property name="maxLength"><number>20</number></property>
+     </widget></item>
+     
+     <item row="1" column="0"><widget class="QLabel" name="lbl_nombre_cli"><text>Nombre/Razón Social *</text></widget></item>
+     <item row="1" column="1"><widget class="QLineEdit" name="txt_nombre_cli">
+      <property name="placeholderText"><string>Nombre completo del cliente</string></property>
+     </widget></item>
+     
+     <item row="2" column="0"><widget class="QLabel" name="lbl_direccion_cli"><text>Dirección</text></widget></item>
+     <item row="2" column="1"><widget class="QTextEdit" name="txt_direccion_cli">
+      <property name="maximumSize"><size><width>16777215</width><height>60</height></size></property>
+      <property name="placeholderText"><string>Dirección de servicio</string></property>
+     </widget></item>
+     
+     <item row="3" column="0"><widget class="QLabel" name="lbl_tipo_servicio"><text>Tipo Servicio</text></widget></item>
+     <item row="3" column="1"><widget class="QComboBox" name="cmb_tipo_servicio">
+      <item><property name="text"><string>RESIDENCIAL</string></property></item>
+      <item><property name="text"><string>COMERCIAL</string></property></item>
+      <item><property name="text"><string>INDUSTRIAL</string></property></item>
+      <item><property name="text"><string>OFICIAL</string></property></item>
+      <item><property name="text"><string>ALUMBRADO PÚBLICO</string></property></item>
+     </widget></item>
+    </layout>
+   </widget>
+
+   <!-- Conexión Eléctrica -->
+   <widget class="QGroupBox" name="grp_conexion_electrica">
+    <property name="title"><string>Conexión Eléctrica *</string></property>
+    <layout class="QFormLayout" name="form_conexion_elec">
+     
+     <item row="0" column="0"><widget class="QLabel" name="lbl_tramo_acometida"><text>Tramo Acometida</text></widget></item>
+     <item row="0" column="1">
+      <layout class="QHBoxLayout" name="hly_tramo_acom">
+       <item><widget class="QLineEdit" name="txt_tramo_acometida_id">
+        <property name="readOnly"><bool>true</bool></property>
+        <property name="placeholderText"><string>Seleccione tramo final...</string></property>
+       </widget></item>
+       <item><widget class="QPushButton" name="btn_sel_tramo_acom">
+        <property name="text"><string>⚡</string></property>
+        <property name="toolTip"><string>Seleccionar tramo de acometida</string></property>
+       </widget></item>
+      </layout>
+     </item>
+     
+     <item row="1" column="0"><widget class="QLabel" name="lbl_fase_conexion"><text>Fase de Conexión *</text></widget></item>
+     <item row="1" column="1"><widget class="QComboBox" name="cmb_fase_conexion">
+      <property name="toolTip"><string>Relación de valor con tabla 'fases'</string></property>
+      <item><property name="text"><string>A</string></property></item>
+      <item><property name="text"><string>B</string></property></item>
+      <item><property name="text"><string>C</string></property></item>
+      <item><property name="text"><string>AB</string></property></item>
+      <item><property name="text"><string>BC</string></property></item>
+      <item><property name="text"><string>CA</string></property></item>
+      <item><property name="text"><string>ABC</string></property></item>
+     </widget></item>
+     
+     <item row="2" column="0"><widget class="QLabel" name="lbl_tension_suministro"><text>Tensión Suministro</text></widget></item>
+     <item row="2" column="1"><widget class="QComboBox" name="cmb_tension_suministro">
+      <item><property name="text"><string>120 V (1F-2H)</string></property></item>
+      <item><property name="text"><string>208 V (2F-3H)</string></property></item>
+      <item><property name="text"><string>240 V (2F-3H)</string></property></item>
+      <item><property name="text"><string>208 V (3F-4H)</string></property></item>
+      <item><property name="text"><string>480 V (3F-4H)</string></property></item>
+     </widget></item>
+     
+     <item row="3" column="0"><widget class="QLabel" name="lbl_carga_contratada"><text>Carga Contratada (kW)</text></widget></item>
+     <item row="3" column="1"><widget class="QDoubleSpinBox" name="spn_carga_contratada">
+      <property name="minimum"><double>0.5</double></property>
+      <property name="maximum"><double>5000</double></property>
+      <property name="singleStep"><double>0.5</double></property>
+      <property name="suffix"><string> kW</string></property>
+     </widget></item>
+     
+     <item row="4" column="0"><widget class="QLabel" name="lbl_categoria_tarifa"><text>Categoría Tarifa</text></widget></item>
+     <item row="4" column="1"><widget class="QComboBox" name="cmb_categoria_tarifa">
+      <item><property name="text"><string>RESIDENCIAL (R)</string></property></item>
+      <item><property name="text"><string>COMERCIAL (C)</string></property></item>
+      <item><property name="text"><string>INDUSTRIAL BAJA (IB)</string></property></item>
+      <item><property name="text"><string>INDUSTRIAL MEDIA (IM)</string></property></item>
+      <item><property name="text"><string>OFICIAL (O)</string></property></item>
+      <item><property name="text"><string>ALUMBRADO PÚBLICO (AP)</string></property></item>
+     </widget></item>
+    </layout>
+   </widget>
+
+   <!-- Medidor -->
+   <widget class="QGroupBox" name="grp_medidor">
+    <property name="title"><string>Medidor</string></property>
+    <layout class="QFormLayout" name="form_medidor">
+     <item row="0" column="0"><widget class="QLabel" name="lbl_num_medidor"><text>Número Medidor</text></widget></item>
+     <item row="0" column="1"><widget class="QLineEdit" name="txt_num_medidor">
+      <property name="placeholderText"><string>Número de serie del medidor</string></property>
+     </widget></item>
+     
+     <item row="1" column="0"><widget class="QLabel" name="lbl_tipo_medidor"><text>Tipo Medidor</text></widget></item>
+     <item row="1" column="1"><widget class="QComboBox" name="cmb_tipo_medidor">
+      <item><property name="text"><string>MONOFÁSICO MECÁNICO</string></property></item>
+      <item><property name="text"><string>MONOFÁSICO ELECTRÓNICO</string></property></item>
+      <item><property name="text"><string>TRIFÁSICO MECÁNICO</string></property></item>
+      <item><property name="text"><string>TRIFÁSICO ELECTRÓNICO</string></property></item>
+      <item><property name="text"><string>SMART METER</string></property></item>
+     </widget></item>
+     
+     <item row="2" column="0"><widget class="QLabel" name="lbl_lectura_inicial"><text>Lectura Inicial</text></widget></item>
+     <item row="2" column="1"><widget class="QSpinBox" name="spn_lectura_inicial">
+      <property name="maximum"><number>999999</number></property>
+     </widget></item>
+    </layout>
+   </widget>
+
+   <widget class="QDialogButtonBox" name="buttonBox">
+    <property name="standardButtons">
+     <set>QDialogButtonBox::Save|QDialogButtonBox::Cancel</set>
+    </property>
+   </widget>
+   
+  </layout>
+ </widget>
+</ui>

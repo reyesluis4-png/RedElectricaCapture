@@ -1,0 +1,27 @@
+[general]
+name=RedElectricaCapture
+qgisMinimumVersion=3.28
+description=Plugin QGIS para captura y gestión de redes eléctricas de distribución
+version=1.0.0
+author=Tu Nombre
+email=tu.email@ejemplo.com
+tags=electricidad,red,postes,tramos,nodos,clientes,equipos
+tracker=https://github.com/tuusuario/redelectricacapture/issues
+repository=https://github.com/tuusuario/redelectricacapture
+homepage=https://github.com/tuusuario/redelectricacapture
+category=Plugins
+icon=resources/icons/icon.png
+experimental=False
+deprecated=False
+
+about=Plugin profesional para la captura, gestión y análisis de redes eléctricas de distribución. Permite registrar nodos, tramos, equipos, clientes e infraestructura física con cálculos eléctricos automáticos y generación de reportes.
+
+changelog=
+  Version 1.0.0
+  - Captura de nodos de red con coordenadas geográficas
+  - Gestión de tramos con cálculos automáticos de caída de tensión y pérdidas
+  - Registro de equipos eléctricos (transformadores, interruptores, etc.)
+  - Administración de clientes y puntos de conexión
+  - Control de infraestructura física (postes, torres)
+  - Generación de reportes y análisis de red
+  - Integración con PostgreSQL/PostGIS

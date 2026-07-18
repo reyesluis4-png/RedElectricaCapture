@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DlgReportes</class>
+ <widget class="QDialog" name="DlgReportes">
+  <property name="windowTitle"><string>Cálculos y Reportes de Red</string></property>
+  <property name="minimumSize"><size><width>700</width><height>600</height></size></property>
+  
+  <layout class="QVBoxLayout" name="verticalLayout">
+   
+   <!-- Selector de Análisis -->
+   <widget class="QGroupBox" name="grp_tipo_analisis">
+    <property name="title"><string>Tipo de Análisis</string></property>
+    <layout class="QHBoxLayout" name="hly_analisis">
+     <item><widget class="QRadioButton" name="rad_caida_tension">
+      <property name="text"><string>Caída de Tensión</string></property>
+      <property name="checked"><bool>true</bool></property>
+     </widget></item>
+     <item><widget class="QRadioButton" name="rad_balance_fases">
+      <property name="text"><string>Balance de Fases</string></property>
+     </widget></item>
+     <item><widget class="QRadioButton" name="rad_diagrama_unifilar">
+      <property name="text"><string>Diagrama Unifilar</string></property>
+     </widget></item>
+     <item><widget class="QRadioButton" name="rad_flujo_carga">
+      <property name="text"><string>Flujo de Carga</string></property>
+     </widget></item>
+     <item><spacer name="spacer_analisis">
+      <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     </spacer></item>
+    </layout>
+   </widget>
+
+   <!-- Parámetros del Circuito -->
+   <widget class="QGroupBox" name="grp_parametros">
+    <property name="title"><string>Parámetros del Circuito</string></property>
+    <layout class="QFormLayout" name="form_parametros">
+     <item row="0" column="0"><widget class="QLabel" name="lbl_circuito_analisis"><text>Circuito</text></widget></item>
+     <item row="0" column="1"><widget class="QComboBox" name="cmb_circuito_analisis">
+      <property name="editable"><bool>true</bool></property>
+     </widget></item>
+     
+     <item row="1" column="0"><widget class="QLabel" name="lbl_nodo_inicio"><text>Nodo Inicio (Subestación)</text></widget></item>
+     <item row="1" column="1">
+      <layout class="QHBoxLayout" name="hly_nodo_inicio">
+       <item><widget class="QLineEdit" name="txt_nodo_inicio">
+        <property name="readOnly"><bool>true</bool></property>
+       </widget></item>
+       <item><widget class="QPushButton" name="btn_sel_nodo_inicio">
+        <property name="text"><string>🎯</string></property>
+       </widget></item>
+      </layout>
+     </item>
+     
+     <item row="2" column="0"><widget class="QLabel" name="lbl_tension_nominal"><text>Tensión Nominal</text></widget></item>
+     <item row="2" column="1"><widget class="QComboBox" name="cmb_tension_nominal_rep">
+      <item><property name="text"><string>120/208 V</string></property></item>
+      <item><property name="text"><string>240/416 V</string></property></item>
+      <item><property name="text"><string>7.6/13.2 kV</string></property></item>
+      <item><property name="text"><string>13.8/23.9 kV</string></property></item>
+     </widget></item>
+    </layout>
+   </widget>
+
+   <!-- Resultados -->
+   <widget class="QGroupBox" name="grp_resultados">
+    <property name="title"><string>Resultados del Análisis</string></property>
+    <layout class="QVBoxLayout" name="vly_resultados">
+     
+     <!-- Tabla de Resultados -->
+     <widget class="QTableWidget" name="tbl_resultados">
+      <property name="minimumSize"><size><width>0</width><height>200</height></size></property>
+      <column><property name="text"><string>Nodo</string></property></column>
+      <column><property name="text"><string>V (V)</string></property></column>
+      <column><property name="text"><string>% Caída</string></property></column>
+      <column><property name="text"><string>Fase A (A)</string></property></column>
+      <column><property name="text"><string>Fase B (A)</string></property></column>
+      <column><property name="text"><string>Fase C (A)</string></property></column>
+      <column><property name="text"><string>Desbalance %</string></property></column>
+      <column><property name="text"><string>Estado</string></property></column>
+     </widget>
+     
+     <!-- Resumen -->
+     <widget class="QFrame" name="frm_resumen">
+      <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+      <property name="styleSheet"><string>background-color: #f5f5f5;</string></property>
+      <layout class="QHBoxLayout" name="hly_resumen">
+       <item><widget class="QLabel" name="lbl_resumen">
+        <property name="text"><string>Caída máxima: -- | Nodo crítico: -- | Desbalance: --</string></property>
+       </widget></item>
+      </layout>
+     </widget>
+    </layout>
+   </widget>
+
+   <!-- Visualización -->
+   <widget class="QGroupBox" name="grp_visualizacion">
+    <property name="title"><string>Visualización en Mapa</string></property>
+    <layout class="QHBoxLayout" name="hly_visual">
+     <item><widget class="QCheckBox" name="chk_colorear_por_tension">
+      <property name="text"><string>Colorear por % Caída</string></property>
+      <property name="checked"><bool>true</bool></property>
+     </widget></item>
+     <item><widget class="QCheckBox" name="chk_mostrar_etiquetas">
+      <property name="text"><string>Mostrar etiquetas</string></property>
+     </widget></item>
+     <item><widget class="QCheckBox" name="chk_generar_diagrama">
+      <property name="text"><string>Generar diagrama unifilar</string></property>
+     </widget></item>
+     <item><spacer name="spacer_visual">
+      <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     </spacer></item>
+    </layout>
+   </widget>
+
+   <!-- Botones de Acción -->
+   <layout class="QHBoxLayout" name="hly_botones">
+    <item><widget class="QPushButton" name="btn_ejecutar">
+     <property name="text"><string>▶️ Ejecutar Análisis</string></property>
+     <property name="styleSheet"><string>background-color: #4CAF50; color: white; font-weight: bold;</string></property>
+    </widget></item>
+    <item><widget class="QPushButton" name="btn_exportar_csv">
+     <property name="text"><string>📄 Exportar CSV</string></property>
+    </widget></item>
+    <item><widget class="QPushButton" name="btn_exportar_pdf">
+     <property name="text"><string>📑 Exportar PDF</string></property>
+    </widget></item>
+    <item><widget class="QPushButton" name="btn_guardar_capa">
+     <property name="text"><string>💾 Guardar como Capa</string></property>
+    </widget></item>
+    <item><spacer name="spacer_botones">
+     <property name="orientation"><enum>Qt::Horizontal</enum></property>
+    </spacer></item>
+    <item><widget class="QDialogButtonBox" name="buttonBox">
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Close</set>
+     </property>
+    </widget></item>
+   </layout>
+   
+  </layout>
+ </widget>
+</ui>

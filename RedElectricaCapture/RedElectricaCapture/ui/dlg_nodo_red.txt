@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DlgNodoRed</class>
+ <widget class="QDialog" name="DlgNodoRed">
+  <property name="windowTitle"><string>Nodo de Red</string></property>
+  <property name="minimumSize"><size><width>450</width><height>400</height></size></property>
+  
+  <layout class="QVBoxLayout" name="verticalLayout">
+   
+   <!-- Tipo de Nodo (CRÍTICO: define el comportamiento) -->
+   <widget class="QGroupBox" name="grp_tipo">
+    <property name="title"><string>Tipo de Nodo *</string></property>
+    <layout class="QGridLayout" name="grid_tipo">
+     <item row="0" column="0">
+      <widget class="QComboBox" name="cmb_tipo_nodo">
+       <property name="toolTip">
+        <string>Seleccione el tipo de nodo. Esto determina qué equipos puede alojar.</string>
+       </property>
+       <item><property name="text"><string>POSTE</string></property></item>
+       <item><property name="text"><string>CÁMARA</string></property></item>
+       <item><property name="text"><string>EMPALME</string></property></item>
+       <item><property name="text"><string>DERIVACIÓN</string></property></item>
+       <item><property name="text"><string>TRANSICIÓN</string></property></item>
+       <item><property name="text"><string>BORDE_RED</string></property></item>
+       <item><property name="text"><string>SUBESTACIÓN</string></property></item>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+
+   <!-- Información General -->
+   <widget class="QGroupBox" name="grp_general">
+    <property name="title"><string>Información General</string></property>
+    <layout class="QFormLayout" name="form_general">
+     <item row="0" column="0"><widget class="QLabel" name="lbl_codigo"><text>Código *</text></widget></item>
+     <item row="0" column="1"><widget class="QLineEdit" name="txt_codigo">
+      <property name="placeholderText"><string>Ej: NOD-001-POSTE</string></property>
+     </widget></item>
+     
+     <item row="1" column="0"><widget class="QLabel" name="lbl_nombre"><text>Nombre/Alias</text></widget></item>
+     <item row="1" column="1"><widget class="QLineEdit" name="txt_nombre">
+      <property name="placeholderText"><string>Identificación local</string></property>
+     </widget></item>
+     
+     <item row="2" column="0"><widget class="QLabel" name="lbl_fecha"><text>Fecha Instalación</text></widget></item>
+     <item row="2" column="1"><widget class="QDateEdit" name="dt_fecha_inst">
+      <property name="calendarPopup"><bool>true</bool></property>
+      <property name="date"><date><year>2026</year><month>7</month><day>17</day></date></property>
+     </widget></item>
+    </layout>
+   </widget>
+
+   <!-- Atributos Específicos por Tipo (Dinámico) -->
+   <widget class="QGroupBox" name="grp_especifico">
+    <property name="title"><string>Atributos Específicos</string></property>
+    <layout class="QFormLayout" name="form_especifico">
+     
+     <!-- Solo visible si tipo = POSTE -->
+     <item row="0" column="0"><widget class="QLabel" name="lbl_altura"><text>Altura (m)</text></widget></item>
+     <item row="0" column="1"><widget class="QDoubleSpinBox" name="spn_altura">
+      <property name="minimum"><double>3.0</double></property>
+      <property name="maximum"><double>30.0</double></property>
+      <property name="singleStep"><double>0.5</double></property>
+      <property name="suffix"><string> m</string></property>
+     </widget></item>
+     
+     <item row="1" column="0"><widget class="QLabel" name="lbl_material"><text>Material</text></widget></item>
+     <item row="1" column="1"><widget class="QComboBox" name="cmb_material">
+      <item><property name="text"><string>CONCRETO</string></property></item>
+      <item><property name="text"><string>MADERA</string></property></item>
+      <item><property name="text"><string>METÁLICO</string></property></item>
+      <item><property name="text"><string>FIBRA DE VIDRIO</string></property></item>
+     </widget></item>
+     
+     <item row="2" column="0"><widget class="QLabel" name="lbl_carga"><text>Carga Máxima (kg)</text></widget></item>
+     <item row="2" column="1"><widget class="QDoubleSpinBox" name="spn_carga">
+      <property name="minimum"><double>50</double></property>
+      <property name="maximum"><double>2000</double></property>
+      <property name="suffix"><string> kg</string></property>
+     </widget></item>
+     
+     <!-- Solo visible si tipo = SUBESTACIÓN -->
+     <item row="3" column="0"><widget class="QLabel" name="lbl_capacidad"><text>Capacidad (kVA)</text></widget></item>
+     <item row="3" column="1"><widget class="QDoubleSpinBox" name="spn_capacidad_sub">
+      <property name="minimum"><double>0</double></property>
+      <property name="maximum"><double>10000</double></property>
+      <property name="suffix"><string> kVA</string></property>
+     </widget></item>
+    </layout>
+   </widget>
+
+   <!-- Coordenadas (Auto-calculadas desde geometría) -->
+   <widget class="QGroupBox" name="grp_coordenadas">
+    <property name="title"><string>Coordenadas (Sistema de Referencia)</string></property>
+    <layout class="QFormLayout" name="form_coord">
+     <item row="0" column="0"><widget class="QLabel" name="lbl_x"><text>X (Este)</text></widget></item>
+     <item row="0" column="1"><widget class="QLineEdit" name="txt_x">
+      <property name="readOnly"><bool>true</bool></property>
+      <property name="styleSheet"><string>background-color: #f0f0f0;</string></property>
+     </widget></item>
+     
+     <item row="1" column="0"><widget class="QLabel" name="lbl_y"><text>Y (Norte)</text></widget></item>
+     <item row="1" column="1"><widget class="QLineEdit" name="txt_y">
+      <property name="readOnly"><bool>true</bool></property>
+      <property name="styleSheet"><string>background-color: #f0f0f0;</string></property>
+     </widget></item>
+    </layout>
+   </widget>
+
+   <!-- Botones -->
+   <widget class="QDialogButtonBox" name="buttonBox">
+    <property name="standardButtons">
+     <set>QDialogButtonBox::Save|QDialogButtonBox::Cancel</set>
+    </property>
+   </widget>
+   
+  </layout>
+ </widget>
+</ui>

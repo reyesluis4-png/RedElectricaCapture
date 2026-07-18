@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DlgEquipo</class>
+ <widget class="QDialog" name="DlgEquipo">
+  <property name="windowTitle"><string>Equipo Eléctrico</string></property>
+  <property name="minimumSize"><size><width>500</width><height>500</height></size></property>
+  
+  <layout class="QVBoxLayout" name="verticalLayout">
+   
+   <!-- Ubicación -->
+   <widget class="QGroupBox" name="grp_ubicacion">
+    <property name="title"><string>Ubicación *</string></property>
+    <layout class="QFormLayout" name="form_ubicacion">
+     <item row="0" column="0"><widget class="QLabel" name="lbl_nodo_equipo"><text>Nodo de Red</text></widget></item>
+     <item row="0" column="1">
+      <layout class="QHBoxLayout" name="hly_nodo_eq">
+       <item><widget class="QLineEdit" name="txt_nodo_equipo_id">
+        <property name="readOnly"><bool>true</bool></property>
+       </widget></item>
+       <item><widget class="QPushButton" name="btn_sel_nodo_eq">
+        <property name="text"><string>🎯</string></property>
+       </widget></item>
+      </layout>
+     </item>
+    </layout>
+   </widget>
+
+   <!-- Tipo de Equipo -->
+   <widget class="QGroupBox" name="grp_tipo_equipo">
+    <property name="title"><string>Tipo de Equipo *</string></property>
+    <layout class="QGridLayout" name="grid_tipo_eq">
+     <item row="0" column="0">
+      <widget class="QComboBox" name="cmb_tipo_equipo">
+       <item><property name="text"><string>TRANSFORMADOR</string></property></item>
+       <item><property name="text"><string>SECCIONADOR</string></property></item>
+       <item><property name="text"><string>INTERRUPTOR</string></property></item>
+       <item><property name="text"><string>FUSIBLE</string></property></item>
+       <item><property name="text"><string>PARARRAYOS</string></property></item>
+       <item><property name="text"><string>RECONECTADOR</string></property></item>
+       <item><property name="text"><string>REGULADOR</string></property></item>
+       <item><property name="text"><string>CONDESADOR</string></property></item>
+       <item><property name="text"><string>MEDIDOR</string></property></item>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+
+   <!-- Atributos según tipo (Dinámico) -->
+   <widget class="QStackedWidget" name="stack_atributos">
+    <property name="currentIndex"><number>0</number></property>
+    
+    <!-- Página 0: Transformador -->
+    <widget class="QWidget" name="page_transformador">
+     <layout class="QFormLayout" name="form_transformador">
+      <item row="0" column="0"><widget class="QLabel" name="lbl_capacidad_trafo"><text>Capacidad (kVA) *</text></widget></item>
+      <item row="0" column="1"><widget class="QComboBox" name="cmb_capacidad_trafo">
+       <item><property name="text"><string>15</string></property></item>
+       <item><property name="text"><string>25</string></property></item>
+       <item><property name="text"><string>37.5</string></property></item>
+       <item><property name="text"><string>50</string></property></item>
+       <item><property name="text"><string>75</string></property></item>
+       <item><property name="text"><string>100</string></property></item>
+       <item><property name="text"><string>167</string></property></item>
+       <item><property name="text"><string>250</string></property></item>
+       <item><property name="text"><string>333</string></property></item>
+       <item><property name="text"><string>500</string></property></item>
+      </widget></item>
+      
+      <item row="1" column="0"><widget class="QLabel" name="lbl_tipo_trafo"><text>Tipo</text></widget></item>
+      <item row="1" column="1"><widget class="QComboBox" name="cmb_tipo_trafo">
+       <item><property name="text"><string>MONOFÁSICO</string></property></item>
+       <item><property name="text"><string>TRIFÁSICO</string></property></item>
+      </widget></item>
+      
+      <item row="2" column="0"><widget class="QLabel" name="lbl_relacion_trafo"><text>Relación Tensión</text></widget></item>
+      <item row="2" column="1"><widget class="QComboBox" name="cmb_relacion_trafo">
+       <item><property name="text"><string>13.8/0.24 kV</string></property></item>
+       <item><property name="text"><string>13.8/0.12 kV</string></property></item>
+       <item><property name="text"><string>7.6/0.24 kV</string></property></item>
+       <item><property name="text"><string>34.5/13.8 kV</string></property></item>
+      </widget></item>
+      
+      <item row="3" column="0"><widget class="QLabel" name="lbl_impedancia_trafo"><text>% Impedancia</text></widget></item>
+      <item row="3" column="1"><widget class="QDoubleSpinBox" name="spn_impedancia_trafo">
+       <property name="minimum"><double>1.0</double></property>
+       <property name="maximum"><double>10.0</double></property>
+       <property name="singleStep"><double>0.1</double></property>
+       <property name="suffix"><string> %</string></property>
+       <property name="value"><double>4.0</double></property>
+      </widget></item>
+      
+      <item row="4" column="0"><widget class="QLabel" name="lbl_conexion_trafo"><text>Conexión</text></widget></item>
+      <item row="4" column="1"><widget class="QComboBox" name="cmb_conexion_trafo">
+       <item><property name="text"><string>Dyn11</string></property></item>
+       <item><property name="text"><string>Yy0</string></property></item>
+       <item><property name="text"><string>Yd1</string></property></item>
+      </widget></item>
+     </layout>
+    </widget>
+    
+    <!-- Página 1: Seccionador/Interruptor -->
+    <widget class="QWidget" name="page_interruptor">
+     <layout class="QFormLayout" name="form_interruptor">
+      <item row="0" column="0"><widget class="QLabel" name="lbl_corriente_nom"><text>Corriente Nominal (A)</text></widget></item>
+      <item row="0" column="1"><widget class="QSpinBox" name="spn_corriente_nom">
+       <property name="minimum"><number>100</number></property>
+       <property name="maximum"><number>5000</number></property>
+       <property name="singleStep"><number>50</number></property>
+       <property name="suffix"><string> A</string></property>
+      </widget></item>
+      
+      <item row="1" column="0"><widget class="QLabel" name="lbl_tension_nom"><text>Tensión Nominal (kV)</text></widget></item>
+      <item row="1" column="1"><widget class="QDoubleSpinBox" name="spn_tension_nom">
+       <property name="minimum"><double>0.24</double></property>
+       <property name="maximum"><double>36.0</double></property>
+       <property name="suffix"><string> kV</string></property>
+      </widget></item>
+      
+      <item row="2" column="0"><widget class="QLabel" name="lbl_capacidad_ruptura"><text>Cap. Ruptura (MVA)</text></widget></item>
+      <item row="2" column="1"><widget class="QDoubleSpinBox" name="spn_capacidad_ruptura">
+       <property name="suffix"><string> MVA</string></property>
+      </widget></item>
+     </layout>
+    </widget>
+    
+   </widget>
+
+   <!-- Estado -->
+   <widget class="QGroupBox" name="grp_estado_equipo">
+    <property name="title"><string>Estado</string></property>
+    <layout class="QFormLayout" name="form_estado_eq">
+     <item row="0" column="0"><widget class="QLabel" name="lbl_estado_eq"><text>Estado Operativo</text></widget></item>
+     <item row="0" column="1"><widget class="QComboBox" name="cmb_estado_eq">
+      <item><property name="text"><string>OPERATIVO</string></property></item>
+      <item><property name="text"><string>FUERA DE SERVICIO</string></property></item>
+      <item><property name="text"><string>MANTENIMIENTO</string></property></item>
+      <item><property name="text"><string>RESERVA</string></property></item>
+     </widget></item>
+     
+     <item row="1" column="0"><widget class="QLabel" name="lbl_fecha_inst_eq"><text>Fecha Instalación</text></widget></item>
+     <item row="1" column="1"><widget class="QDateEdit" name="dt_fecha_inst_eq">
+      <property name="calendarPopup"><bool>true</bool></property>
+     </widget></item>
+    </layout>
+   </widget>
+
+   <widget class="QDialogButtonBox" name="buttonBox">
+    <property name="standardButtons">
+     <set>QDialogButtonBox::Save|QDialogButtonBox::Cancel</set>
+    </property>
+   </widget>
+   
+  </layout>
+ </widget>
+</ui>

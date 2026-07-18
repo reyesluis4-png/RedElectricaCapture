@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DlgPoste</class>
+ <widget class="QDialog" name="DlgPoste">
+  <property name="windowTitle"><string>Poste - Infraestructura Física</string></property>
+  <property name="minimumSize"><size><width>500</width><height>550</height></size></property>
+  
+  <layout class="QVBoxLayout" name="verticalLayout">
+   
+   <widget class="QLabel" name="lbl_info">
+    <property name="text">
+     <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" color:#0066cc;"&gt;ℹ️ El poste es solo infraestructura física. Los equipos eléctricos se registran en el nodo asociado.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+    </property>
+    <property name="wordWrap"><bool>true</bool></property>
+   </widget>
+
+   <!-- Identificación -->
+   <widget class="QGroupBox" name="grp_id">
+    <property name="title"><string>Identificación</string></property>
+    <layout class="QFormLayout" name="form_id">
+     <item row="0" column="0"><widget class="QLabel" name="lbl_codigo_poste"><text>Código Poste *</text></widget></item>
+     <item row="0" column="1"><widget class="QLineEdit" name="txt_codigo_poste">
+      <property name="placeholderText"><string>Ej: POS-001-TR</string></property>
+     </widget></item>
+     
+     <item row="1" column="0"><widget class="QLabel" name="lbl_nodo_asociado"><text>Nodo Asociado *</text></widget></item>
+     <item row="1" column="1">
+      <layout class="QHBoxLayout" name="hly_nodo">
+       <item><widget class="QLineEdit" name="txt_nodo_id">
+        <property name="readOnly"><bool>true</bool></property>
+        <property name="placeholderText"><string>Seleccione nodo...</string></property>
+       </widget></item>
+       <item><widget class="QPushButton" name="btn_seleccionar_nodo">
+        <property name="text"><string>🔍</string></property>
+        <property name="toolTip"><string>Seleccionar nodo existente en el mapa</string></property>
+       </widget></item>
+      </layout>
+     </item>
+    </layout>
+   </widget>
+
+   <!-- Características Físicas -->
+   <widget class="QGroupBox" name="grp_fisico">
+    <property name="title"><string>Características Físicas</string></property>
+    <layout class="QFormLayout" name="form_fisico">
+     
+     <item row="0" column="0"><widget class="QLabel" name="lbl_altura_poste"><text>Altura *</text></widget></item>
+     <item row="0" column="1"><widget class="QDoubleSpinBox" name="spn_altura_poste">
+      <property name="minimum"><double>3.0</double></property>
+      <property name="maximum"><double>30.0</double></property>
+      <property name="singleStep"><double>0.5</double></property>
+      <property name="suffix"><string> m</string></property>
+      <property name="value"><double>9.0</double></property>
+     </widget></item>
+     
+     <item row="1" column="0"><widget class="QLabel" name="lbl_material_poste"><text>Material *</text></widget></item>
+     <item row="1" column="1"><widget class="QComboBox" name="cmb_material_poste">
+      <item><property name="text"><string>CONCRETO CICLÓPEO</string></property></item>
+      <item><property name="text"><string>CONCRETO VIBRADO</string></property></item>
+      <item><property name="text"><string>MADERA EUCALIPTO</string></property></item>
+      <item><property name="text"><string>MADERA PINO</string></property></item>
+      <item><property name="text"><string>ACERO GALVANIZADO</string></property></item>
+      <item><property name="text"><string>FIBRA DE VIDRIO</string></property></item>
+     </widget></item>
+     
+     <item row="2" column="0"><widget class="QLabel" name="lbl_carga_poste"><text>Carga Máxima</text></widget></item>
+     <item row="2" column="1"><widget class="QComboBox" name="cmb_carga_poste">
+      <item><property name="text"><string>75 kg</string></property></item>
+      <item><property name="text"><string>150 kg</string></property></item>
+      <item><property name="text"><string>200 kg</string></property></item>
+      <item><property name="text"><string>300 kg</string></property></item>
+      <item><property name="text"><string>500 kg</string></property></item>
+      <item><property name="text"><string>1000 kg</string></property></item>
+     </widget></item>
+     
+     <item row="3" column="0"><widget class="QLabel" name="lbl_diametro"><text>Diámetro Superior</text></widget></item>
+     <item row="3" column="1"><widget class="QDoubleSpinBox" name="spn_diametro_sup">
+      <property name="minimum"><double>10</double></property>
+      <property name="maximum"><double>50</double></property>
+      <property name="suffix"><string> cm</string></property>
+     </widget></item>
+     
+     <item row="4" column="0"><widget class="QLabel" name="lbl_diametro_inf"><text>Diámetro Inferior</text></widget></item>
+     <item row="4" column="1"><widget class="QDoubleSpinBox" name="spn_diametro_inf">
+      <property name="minimum"><double>15</double></property>
+      <property name="maximum"><double>60</double></property>
+      <property name="suffix"><string> cm</string></property>
+     </widget></item>
+     
+     <item row="5" column="0"><widget class="QLabel" name="lbl_estado"><text>Estado</text></widget></item>
+     <item row="5" column="1"><widget class="QComboBox" name="cmb_estado_poste">
+      <item><property name="text"><string>BUENO</string></property></item>
+      <item><property name="text"><string>REGULAR</string></property></item>
+      <item><property name="text"><string>MALO</string></property></item>
+      <item><property name="text"><string>CRÍTICO</string></property></item>
+     </widget></item>
+    </layout>
+   </widget>
+
+   <!-- Fotografía -->
+   <widget class="QGroupBox" name="grp_foto">
+    <property name="title"><string>Evidencia Fotográfica</string></property>
+    <layout class="QHBoxLayout" name="hly_foto">
+     <item><widget class="QLabel" name="lbl_preview">
+      <property name="minimumSize"><size><width>120</width><height>120</height></size></property>
+      <property name="styleSheet"><string>border: 2px dashed #aaa;</string></property>
+      <property name="alignment"><set>Qt::AlignCenter</set></property>
+      <property name="text"><string>Sin imagen</string></property>
+     </widget></item>
+     <item><layout class="QVBoxLayout" name="vly_foto_btns">
+      <item><widget class="QPushButton" name="btn_capturar_foto">
+       <property name="text"><string>📷 Capturar</string></property>
+      </widget></item>
+      <item><widget class="QPushButton" name="btn_adjuntar_foto">
+       <property name="text"><string>📎 Adjuntar</string></property>
+      </widget></item>
+      <item><spacer name="spacer_foto">
+       <property name="orientation"><enum>Qt::Vertical</enum></property>
+      </spacer></item>
+     </layout></item>
+    </layout>
+   </widget>
+
+   <widget class="QDialogButtonBox" name="buttonBox">
+    <property name="standardButtons">
+     <set>QDialogButtonBox::Save|QDialogButtonBox::Cancel</set>
+    </property>
+   </widget>
+   
+  </layout>
+ </widget>
+</ui>
